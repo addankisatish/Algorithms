@@ -1,0 +1,16 @@
+A heap is the best data structure to keep track of the smallest or largest k
+elements. With this pattern, we either use a max heap or a min heap to find the smallest or largest 
+k elements, respectively, because they allow us to efficiently maintain a collection of elements ordered in a way that gives us quick access to the smallest (min heap) or largest (max heap) element.
+
+For example, let’s look at how this pattern operates to solve the problem of finding the top 
+k largest elements (by using min heap) or top k smallest elements (by using max heap):
+
+Insert the first k elements from the given set of elements into a heap. If we’re looking for the largest elements, use a min heap to keep the smallest of the large elements at the top. Conversely, for the smallest elements, use a max heap to keep the largest of the small elements at the top.
+
+Iterate through the remaining elements of the given set.
+
+For a min heap, if we find an element larger than the top, remove the top element (the smallest of the large elements) and insert the new, larger element. This ensures the heap always contains the largest elements seen so far.
+For a max heap, if we find an element smaller than the top, remove the top element (the largest of the small elements) and insert the new, smaller element, keeping the heap filled with the smallest elements seen so far.
+
+The efficiency of this pattern comes from the ability of the heap to insert and remove elements in 
+O(logk) time. Because we only maintain k elements in the heap, these operations are quick, and we can process all n elements in the given set in O(nlogk)

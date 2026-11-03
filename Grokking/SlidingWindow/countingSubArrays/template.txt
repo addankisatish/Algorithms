@@ -1,0 +1,18 @@
+int l = 0;
+long long count = 0;
+for (int r = 0; r < n; ++r) {
+    add(s[r]);                    // 1. right pointer expands
+    while (windowIsInvalid()) {   // 2. shrink until valid (same as Pattern B)
+        remove(s[l]);
+        l++;
+    }
+    count += r - l + 1;           // 3. count ALL valid subarrays ending at r
+}
+
+This is Pattern B with one change. Instead of best = max(best, r - l + 1), you add r - l + 1 to a running total.
+
+Why r - l + 1
+
+After shrinking, the window [l..r] is valid. If the validity condition is monotonic 
+(shrinking a valid window keeps it valid), then every subarray ending at r that starts anywhere in l..r is also valid.
+The starts are l, l+1, ..., r, which gives r - l + 1 subarrays. Each subarray is counted exactly once, at its right endpoint.

@@ -1,0 +1,29 @@
+int l = 0, best = INT_MAX;
+for (int r = 0; r < n; ++r) {
+    add(s[r]);                        // 1. right pointer always expands
+    while (windowIsValid()) {         // 2. while valid, try to make it smaller
+        best = min(best, r - l + 1);  // 3. record INSIDE the loop
+        remove(s[l]);
+        l++;
+    }
+}
+return best == INT_MAX ? 0 : best;    // no valid window ever found
+
+How it differs from Pattern B ?
+	                Pattern B (longest valid)	        Pattern C (shortest valid)
+Shrink while	        window is invalid	                window is valid
+Goal of shrinking	    restore validity	            squeeze out extra elements
+Record answer	           after the loop	                inside the loop
+Initial best	                0	                    INT_MAX (then convert if never updated)
+
+The logic flips. 
+
+In B, you expand until broken and then repair. 
+In C, you expand until valid and then shrink as far as possible while it stays valid. 
+Each time the window is valid, it is a candidate answer, so you record it before removing the left element.
+
+Why record inside the loop
+
+After the while finishes, the window is invalid (you shrank one step too far). 
+So the last valid window existed during the loop, just before the final removal. 
+That is why best = min(...) goes before remove.

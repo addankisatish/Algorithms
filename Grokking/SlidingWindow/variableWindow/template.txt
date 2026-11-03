@@ -1,0 +1,15 @@
+int l = 0;
+for (int r = 0; r < n; ++r) {
+    add(s[r]);                    // 1. right pointer always expands
+    while (windowIsInvalid()) {   // 2. shrink from the left until valid again
+        remove(s[l]);
+        l++;
+    }
+    best = max(best, r - l + 1);  // 3. window is valid here, so record
+}
+
+Compared with Pattern A:
+
+The window size changes, so you track two pointers l and r instead of using i - k.
+You shrink with while, not if, because one removal often isn't enough.
+You record the answer after the shrink loop, because only then is the window guaranteed valid.
