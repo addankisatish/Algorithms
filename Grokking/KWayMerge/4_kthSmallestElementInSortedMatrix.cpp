@@ -2,8 +2,7 @@
 #include <vector>
 #include <queue>
 #include <sstream>
-
-#include <bits/stdc++.h>
+using namespace std;
 
 int KSmallestNumber(std::vector<std::vector<int>>& matrix, int k) {
     // storing the number of rows in the matrix to use it in a loop later

@@ -86,8 +86,7 @@ void display(ListNode* head) {
 
 ListNode* Merge2Lists(ListNode* head1, ListNode* head2){
     ListNode *dummy = new ListNode(0);
-    ListNode *prev = new ListNode(0);
-    prev = dummy;
+    ListNode *prev = dummy;
     
     while((head1 != NULL) && (head2 != NULL)) {
         if(head1->val <=  head2->val) {
