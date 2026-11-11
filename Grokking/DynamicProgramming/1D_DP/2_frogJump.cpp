@@ -5,7 +5,8 @@
 // Recurrence: f(idx) = min(f(idx-1) + |h[idx]-h[idx-1]|, f(idx-2) + |h[idx]-h[idx-2]|), 
 // with f(0) = 0.
 
-#include <bits/stdc++.h>
+#include <iostream>
+#include <vector>
 using namespace std;
 
 // ---------- 1. Recursion ----------

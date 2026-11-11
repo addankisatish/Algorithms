@@ -10,7 +10,10 @@
 // The goal is to choose up to k different projects in a way that maximizes the investor’s final capital. 
 // Return the maximum capital achievable after completing these projects.
 
-#include <bits/stdc++.h>
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <algorithm>
 using namespace std;
 
 // Returns the maximum capital achievable after completing at most k projects.
@@ -23,7 +26,7 @@ int maximizeCapital(int k, int c, vector<int>& profits, vector<int>& capitals) {
     for (int i = 0; i < n; i++) {
         projects[i] = { capitals[i], profits[i] };
     }
-    sort(projects.begin(), projects.end(),
+    std::sort(projects.begin(), projects.end(),
          [](const pair<int,int>& a, const pair<int,int>& b) {
              return a.first < b.first;
          });

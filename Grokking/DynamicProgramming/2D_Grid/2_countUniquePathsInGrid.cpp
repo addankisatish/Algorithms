@@ -2,7 +2,8 @@
 // find the number of distinct paths from the top-left cell (0, 0) to the bottom-right cell (m - 1, n - 1).
 // From any cell, you can move only right or down.
 
-#include <bits/stdc++.h>
+#include <iostream>
+#include <vector>
 using namespace std;
 
 // ---------- 1. Recursion ----------

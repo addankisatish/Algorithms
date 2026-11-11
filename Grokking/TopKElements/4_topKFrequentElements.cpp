@@ -22,7 +22,7 @@ using namespace std;
 
 class MyComparator {
   public:
-    int operator()(std::pair < int, int > & p1, std::pair < int, int > & p2) {
+    bool operator()(std::pair < int, int > & p1, std::pair < int, int > & p2) {
       return (p1.first > p2.first);
     }
 };

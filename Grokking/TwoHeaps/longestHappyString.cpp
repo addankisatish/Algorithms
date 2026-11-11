@@ -22,6 +22,7 @@ struct Compare {
 
 string longestDiverseString(int a, int b, int c) {
 
+    // max-heap
     priority_queue<pair<int, char>, vector<pair<int, char>>, Compare> pq;
 
     // Push counts of 'a', 'b', 'c' into the max heap if they are greater than 0

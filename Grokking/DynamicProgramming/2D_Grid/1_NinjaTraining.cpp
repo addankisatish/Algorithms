@@ -6,7 +6,8 @@
 // represent the merit points for Running, Fighting, and Learning on the i-th day, 
 // determine the maximum total merit points Ninja can achieve .
 
-#include <bits/stdc++.h>
+#include <iostream>
+#include <vector>
 using namespace std;
 
 // ---------- 1. Recursion ----------

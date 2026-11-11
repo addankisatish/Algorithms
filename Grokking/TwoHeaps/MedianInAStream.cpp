@@ -1,5 +1,6 @@
 #include <iostream>
 #include <queue>
+#include <iomanip>
 using namespace std;
 
 class MedianOfStream
@@ -14,7 +15,7 @@ public:
     }
     double InsertNum(int num)
     {
-        if (maxHeapForSmallNum.empty() || maxHeapForSmallNum.top() >= num)
+        if (maxHeapForSmallNum.empty() || num <= maxHeapForSmallNum.top())
             maxHeapForSmallNum.push(num);
         else
             minHeapForLargeNum.push(num);

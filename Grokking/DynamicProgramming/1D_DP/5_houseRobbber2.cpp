@@ -10,7 +10,8 @@
 // one over houses [0, n-2] (excluding the last house), and 
 // one over houses [1, n-1] (excluding the first house) — whichever gives more.
 
-#include <bits/stdc++.h>
+#include <iostream>
+#include <vector>
 using namespace std;
 
 // ---------- 1. Recursion (linear robber over range [start, idx]) ----------
