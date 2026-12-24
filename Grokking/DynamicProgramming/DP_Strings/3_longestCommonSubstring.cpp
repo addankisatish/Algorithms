@@ -4,7 +4,8 @@
 // Base case: f(0,j) = 0, f(i,0) = 0
 // Answer: max over all i in [1,n], j in [1,m] of f(i,j)
 
-#include <bits/stdc++.h>
+#include <iostream>
+#include <vector>
 using namespace std;
 
 // ---------- 1. Recursion ----------
